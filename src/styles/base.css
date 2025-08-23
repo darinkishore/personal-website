@@ -10,10 +10,10 @@
     --color-text-base: 33, 33, 33;      /* Darker text for better contrast */
     
     /* Accent system */
-    --color-accent: 255, 122, 0;        /* Stronger orange */
-    --color-accent-soft: 255, 138, 71;  /* More vibrant soft orange */
-    --color-accent-muted: 255, 237, 213; /* Subtle warm background */
-    --color-accent-emphasis: 224, 88, 0; /* Deeper orange for hover */
+    --color-accent: 236, 72, 153;        /* Hot pink! */
+    --color-accent-soft: 249, 115, 192;  /* Softer hot pink */
+    --color-accent-muted: 253, 230, 243; /* Light pink background */
+    --color-accent-emphasis: 190, 24, 93; /* Deep magenta for hover */
     
     /* Structural colors */
     --color-card: 255, 247, 241;        /* Warm cards */
@@ -26,10 +26,10 @@
     --color-text-base: 237, 240, 245;  /* Clear, crisp white text */
     
     /* Accent system */
-    --color-accent: 255, 138, 51;      /* Vibrant orange that pops on dark */
-    --color-accent-soft: 255, 166, 87;  /* Softer orange for secondary elements */
-    --color-accent-muted: 66, 39, 23;   /* Deep warm brown for subtle backgrounds */
-    --color-accent-emphasis: 255, 162, 43; /* Bright orange for hover states */
+    --color-accent: 147, 51, 234;      /* Electric purple that pops on dark */
+    --color-accent-soft: 168, 85, 247;  /* Softer purple for secondary elements */
+    --color-accent-muted: 45, 18, 73;   /* Deep purple for subtle backgrounds */
+    --color-accent-emphasis: 124, 35, 209; /* Bright purple for hover states */
     
     /* Structural colors */
     --color-card: 26, 32, 44;          /* Slightly lighter than background */

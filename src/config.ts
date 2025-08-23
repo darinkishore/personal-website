@@ -4,7 +4,7 @@ export const SITE: Site = {
   website: "https://darinkiroshe.com", // replace with your website URL
   author: "Darin Kishore",
   authorShort: "Darin",
-  desc: "Personal blog about AI, robotics, and software engineering",
+  desc: "Thoughts on AI engineering, building reliable systems, and human-AI collaboration",
   title: "Darin Kishore",
   ogImage: "astropaper-og.jpg",
   lightAndDarkMode: true,
