@@ -10,7 +10,7 @@ import { slugifyStr } from "@utils/slugify";
 import { SITE } from "@config";
 
 const posts = await getCollection("blog");
-const sortedPosts = getSortedPosts(posts).slice(0, 3); // Limit to 3 posts
+const sortedPosts = getSortedPosts(posts).slice(0, SITE.postPerIndex);
 ---
 
 <Layout>
@@ -28,6 +28,14 @@ const sortedPosts = getSortedPosts(posts).slice(0, 3); // Limit to 3 posts
           ))
         }
       </ul>
+      <div class="all-posts-btn-wrapper">
+        <a
+          href="/posts/"
+          class="text-skin-accent hover:text-skin-accent-emphasis transition-colors font-medium"
+        >
+          All Posts →
+        </a>
+      </div>
     </HomeAbout>
   </main>
   <Footer />

@@ -5,7 +5,7 @@ title: "About Me"
 
 I'm Darin.
 
-I recently graduated, dropped out of my Masters, and just moved to San Francisco with a year of runway.
+I graduated from Emory in May 2025 with a CS degree and spent the past year and a half building AI systems—production agent evaluation infrastructure, distributed Rust tooling for coding agents, continual-learning benchmarks, and a self-modifying multi-machine agent harness. You can see what I've been building on my [projects page](/projects/).
 
 ## Personal Background
 
@@ -33,7 +33,7 @@ I don't know what to work on yet, I don't know how I want to spend my time, but 
 
 On a more personal note, I love creativity in all its forms. I'm exploring writing right now, but it is one of many mediums. I love to learn and to talk to people. I enjoy ceramics—it gives me something to do with my hands, and is grounding and visceral. I also enjoy biking, because it's a much more personal way to explore the place I'm in (vs, eg. a car).
 
-I moved to SF because it's where the weirdos are. There's nowhere else to be if you want to be surrounded by interesting people doing incredible things. I've spent three weeks here, and I love it.
+I spent a stretch living in San Francisco because it's where the weirdos are—nowhere else packs that many curious people building strange things into a few square miles.
 
 ## Get in Touch
 

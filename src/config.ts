@@ -1,14 +1,14 @@
 import type { Site, SocialObjects } from "./types";
 
 export const SITE: Site = {
-  website: "https://darinkiroshe.com", // replace with your website URL
+  website: "https://www.darinkishore.com",
   author: "Darin Kishore",
   authorShort: "Darin",
   desc: "Thoughts on AI engineering, building reliable systems, and human-AI collaboration",
   title: "Darin Kishore",
-  ogImage: "astropaper-og.jpg",
+  ogImage: "og.png",
   lightAndDarkMode: true,
-  profile: "/profile.jpg",
+  profile: "https://www.darinkishore.com/about/",
   postPerIndex: 4,
   postPerPage: 5,
   scheduledPostMargin: 15 * 60 * 1000,
@@ -17,7 +17,7 @@ export const SITE: Site = {
 
 export const LOCALE = {
   lang: "en", // html lang code. Set this empty and default will be "en"
-  langTag: ["en-EN"], // BCP 47 Language Tags. Set this empty [] to use the environment default
+  langTag: ["en-US"], // BCP 47 Language Tags. Set this empty [] to use the environment default
 } as const;
 
 export const LOGO_IMAGE = {
