@@ -3,8 +3,8 @@ author: Darin Kishore
 pubDatetime: 2025-07-21T00:00:00Z
 title: DSPy is to LLM Engineering What Rust is to Systems Programming
 slug: dspy-rust-llm-engineering
-featured: false
-draft: true
+featured: true
+draft: false
 tags:
   - ai
   - llm
@@ -13,6 +13,8 @@ tags:
 description: Why current LLM engineering practices are like assembly, and how DSPy provides the memory safety we desperately need.
 ---
 
+
+*Drafted in July 2025; shipping it out of drafts rather than letting it sit locally forever.*
 
 ## Thesis
 
@@ -127,7 +129,7 @@ So this style of LLM engineering both overfits and then breaks unreliably. Not t
 
 ok.
 
-the point is, this is a fuckton to juggle in your head, right? this complexity lives in the head of the engineer(s) who wrote it. they don't test their systems on things that break because power users instinctively stay away from the bits that fuck up, and learn how to "use it right", something a customer is almost certaianly not gonna invest the time with your product enough to do so. (this bit is a weak ramble and should likely be deleted. )
+the point is, this is a fuckton to juggle in your head, right? this complexity lives in the head of the engineer(s) who wrote it. they don't test their systems on things that break because power users instinctively stay away from the bits that fuck up, and learn how to "use it right", something a customer is almost certainly not gonna invest the time with your product to do.
 
 Stepping back, what are the real issues here?
 
@@ -201,18 +203,14 @@ so unless you have incredible foresight and intuition and you've done a lot of t
 
 It is vibes. And vibes work great, ngl, NotebookLM was created solely off vibes, but…
 you don't know where your things are going to fail.
-you can only lower costs on model improvement cycles, you have no leverage there, and even then, you can't reliably lower costs unless you have evals anyway (which… is there even a point to me saying this? why am i harping on evals in this section?)
+you can only lower costs on model improvement cycles, you have no leverage there, and even then, you can't reliably lower costs unless you have evals anyway.
 
-Claude says "  The development path of least resistance in both C and prompt engineering leads to the same place:
-  - Working but fragile systems
-  - Impossible to optimize (for performance/cost)
-  - Can't adapt to new requirements (new models)
-  - "Don't touch it, it works" mentality"
+The development path of least resistance in both C and prompt engineering leads to the same place:
+- Working but fragile systems
+- Impossible to optimize (for performance/cost)
+- Can't adapt to new requirements (new models)
+- "Don't touch it, it works" mentality
 
-
-**IMPORTANT NOTE: THE VAST MAJORITY OF THE REST OF THE POST IS AI-GENERATED. THIS IS JUST TO MAKE THE REST OF THE POST READABLE AND CLEAR WHILE I FIGURE OUT WHAT I WANT TO SAY.
-
-(these are from conversations that have rich, detailed sources and thinking abt the ideas in the post, so they're pretty aligned, but definitely not perfect. )
 
 
 ### Rust: The Lesson We Need to Learn
@@ -249,7 +247,7 @@ What would "Rust for LLMs" even look like? It would need to:
 - Force explicit control flow
 - Get BETTER as models improve (not worse)
 
-## making invalid states unrepresentable
+## Making Invalid States Unrepresentable
 
 ### Prompts: The Accrual of Debt
 
@@ -259,7 +257,7 @@ This isn't a metaphor; it's a description of a failure mode. When you write a pr
 
 Consider the shift from regular LLMs to reasoning models. Your old prompts, filled with instructions like "First, think about X. Then, consider Y," become a cage. They actively prevent a more advanced model from finding its own, potentially superior, path to the solution. Your "optimizations" become pessimizations.
 
-This makes maintenance a nightmare. The prompt becomes a fragile artifact. Because your instructions, constraints, and formatting are so tightly entangled, you can't refactor it. You can't easily swap in a new model and benefit from its strengths, because the prompt is a monument to the weaknesses of the old one. Even with a robust evaluation suite, the only path forward is often a complete rewrite. (ehhh...)
+This makes maintenance a nightmare. The prompt becomes a fragile artifact. Because your instructions, constraints, and formatting are so tightly entangled, you can't refactor it. You can't easily swap in a new model and benefit from its strengths, because the prompt is a monument to the weaknesses of the old one. Even with a robust evaluation suite, the only path forward is often a complete rewrite.
 
 The path of least resistance—adding one more sentence to fix one more edge case—leads directly to this unmaintainable state.
 
@@ -287,17 +285,3 @@ Let's make this concrete. Say you're building the Text-to-SQL agent. You find th
 *   **The Payoff:** You **delete** the `TableSelector` module and its surrounding logic. Your program becomes simpler, cheaper, and often faster.
 
 This is the crucial difference. The prompt engineer is carefully adding line 47 to their god prompt to handle a new model quirk. The DSPy engineer is deleting 50 lines of code because the model has rendered their scaffolding obsolete. The ability to fearlessly remove complexity as the underlying platform improves is the single most important long-term advantage of this approach.
-
----
-
-#### Detours
-
-ie: maintaining LLM systems is an incredibly difficult task that… only gets easier with time? But to create reliable LLM systems today, you need to decompose properly.
-
-look at this graph bro:
-![Graph showing model capabilities over time](./CleanShot%202025-06-29%20at%2015.38.41@2x.png)
-
-
-To make the initial gains on any systems at the frontier of model capabilities, you need some human intuition rn. ok, say we want to make that superhuman. we loosen the constraints strategically. hm. not a good detour.
-
----
